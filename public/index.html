@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>LoopCV</title>
+<link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <header>
+    <strong>LoopCV</strong>
+    <nav id="nav" hidden>
+      <button data-view="dashboard">Dashboard</button>
+      <button data-view="loops">Loops</button>
+      <button data-view="matches">Matches</button>
+      <button data-view="applications">Applications</button>
+      <button id="logoutBtn">Log out</button>
+    </nav>
+  </header>
+
+  <main>
+    <!-- Auth -->
+    <section id="view-auth">
+      <form id="loginForm">
+        <h2>Log in</h2>
+        <input name="email" type="email" placeholder="Email" required>
+        <input name="password" type="password" placeholder="Password" required>
+        <button type="submit">Log in</button>
+        <p class="error" id="loginError"></p>
+      </form>
+      <form id="signupForm">
+        <h2>Sign up</h2>
+        <input name="email" type="email" placeholder="Email" required>
+        <input name="password" type="password" placeholder="Password (min 8 chars)" required minlength="8">
+        <button type="submit">Sign up</button>
+        <p class="error" id="signupError"></p>
+      </form>
+    </section>
+
+    <!-- Dashboard: profile + CV -->
+    <section id="view-dashboard" hidden>
+      <h2>Your profile</h2>
+      <form id="profileForm">
+        <input name="name" placeholder="Full name">
+        <input name="location" placeholder="Location, e.g. Berlin, Germany">
+        <button type="submit">Save</button>
+      </form>
+
+      <h3>CV</h3>
+      <form id="cvForm">
+        <input type="file" name="cv" accept=".pdf,.docx,.txt" required>
+        <button type="submit">Upload &amp; parse</button>
+      </form>
+      <p id="cvResult"></p>
+    </section>
+
+    <!-- Loops -->
+    <section id="view-loops" hidden>
+      <h2>Loops</h2>
+      <form id="loopForm">
+        <input name="title" placeholder="Loop title, e.g. Senior Frontend Engineer" required>
+        <input name="keywords" placeholder="Keywords, comma separated (e.g. react, typescript)">
+        <input name="locations" placeholder="Locations, comma separated (e.g. Berlin, Remote)">
+        <label><input type="checkbox" name="remoteOk" checked> Remote OK</label>
+        <button type="submit">Create loop</button>
+      </form>
+      <ul id="loopList"></ul>
+    </section>
+
+    <!-- Matches -->
+    <section id="view-matches" hidden>
+      <h2>Matches</h2>
+      <p class="hint">Matches are found automatically every 30 minutes for active loops. Review each one below - applying still happens on the employer's own site; click Apply, then confirm here.</p>
+      <ul id="matchList"></ul>
+    </section>
+
+    <!-- Applications -->
+    <section id="view-applications" hidden>
+      <h2>Applications</h2>
+      <ul id="applicationList"></ul>
+    </section>
+  </main>
+
+  <script src="/app.js"></script>
+</body>
+</html>
